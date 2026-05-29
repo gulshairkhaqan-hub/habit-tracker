@@ -44,7 +44,7 @@ npm run preview
 
 ## Deployment
 
-Live URL: https://your-deployment-url.vercel.app
+Live URL: https://habit-tracker-lovat-five.vercel.app
 
 To deploy on Vercel:
 
