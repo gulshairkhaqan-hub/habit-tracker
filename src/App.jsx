@@ -22,13 +22,13 @@ export default function App() {
   } = useHabits();
 
   return (
-    <div className="min-h-screen bg-gray-50 text-slate-900">
+    <div className="min-h-screen bg-gray-950 text-gray-100">
       <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
         <header className="mb-6 sm:mb-8">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-gray-100 sm:text-3xl">
             Habit Tracker
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-gray-400">
             Build streaks, one day at a time.
           </p>
         </header>

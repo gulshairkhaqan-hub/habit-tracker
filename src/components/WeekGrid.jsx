@@ -19,7 +19,7 @@ export default function WeekGrid({
 }) {
   if (!habits || habits.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-gray-700 bg-gray-900 shadow-sm">
         <EmptyState />
       </div>
     );
@@ -29,18 +29,18 @@ export default function WeekGrid({
     <div
       role="region"
       aria-label="Weekly habit tracker"
-      className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm"
+      className="overflow-x-auto rounded-xl border border-gray-700 bg-gray-900 shadow-sm"
     >
       <div role="table" className="min-w-[560px]">
         {/* Header row */}
         <div
           role="row"
-          className="grid border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500"
+          className="grid border-b border-gray-800 bg-gray-900 text-xs font-bold uppercase tracking-widest text-gray-400"
           style={{ gridTemplateColumns: GRID_TEMPLATE }}
         >
           <div
             role="columnheader"
-            className="sticky left-0 z-10 bg-slate-50 px-4 py-3 text-left"
+            className="sticky left-0 z-10 bg-gray-900 px-4 py-3 text-left"
           >
             Habit
           </div>
@@ -52,19 +52,19 @@ export default function WeekGrid({
                 role="columnheader"
                 aria-current={today ? "date" : undefined}
                 className={`relative flex flex-col items-center justify-center py-2 ${
-                  today ? "bg-indigo-50 text-indigo-700" : ""
+                  today ? "bg-indigo-900 text-indigo-300" : ""
                 }`}
               >
                 {today ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-1 top-0 h-1 rounded-b bg-indigo-500"
+                    className="absolute inset-x-1 top-0 h-[3px] rounded-b bg-indigo-400"
                   />
                 ) : null}
                 <span>{formatDayLabel(date)}</span>
                 <span
                   className={`mt-0.5 text-[11px] font-medium normal-case ${
-                    today ? "text-indigo-600" : "text-slate-400"
+                    today ? "text-indigo-300" : "text-gray-500"
                   }`}
                 >
                   {format(date, "MMM d")}

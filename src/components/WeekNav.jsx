@@ -7,12 +7,12 @@ export default function WeekNav({
   formatDateDisplay,
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm">
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-gray-700 bg-gray-900 px-3 py-2 shadow-sm">
       <button
         type="button"
         onClick={goToPrev}
         aria-label="Previous week"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gray-800 text-gray-200 transition hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-900"
       >
         <svg
           viewBox="0 0 20 20"
@@ -30,12 +30,12 @@ export default function WeekNav({
 
       <div className="flex flex-1 flex-col items-center text-center">
         <span
-          className="text-sm font-semibold text-slate-900"
+          className="text-lg font-semibold text-gray-100"
           aria-live="polite"
         >
           {formatDateDisplay(currentWeekStart)}
         </span>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-gray-400">
           {isCurrentWeek ? "This week" : "Viewing past or future week"}
         </span>
       </div>
@@ -45,7 +45,7 @@ export default function WeekNav({
           <button
             type="button"
             onClick={goToThisWeek}
-            className="inline-flex h-9 items-center rounded-lg border border-indigo-200 bg-indigo-50 px-3 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            className="inline-flex h-9 items-center rounded-lg bg-indigo-600 px-3 text-sm font-medium text-white transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-900"
           >
             Today
           </button>
@@ -54,7 +54,7 @@ export default function WeekNav({
           type="button"
           onClick={goToNext}
           aria-label="Next week"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gray-800 text-gray-200 transition hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-900"
         >
           <svg
             viewBox="0 0 20 20"

@@ -77,13 +77,13 @@ export default function HabitRow({
   return (
     <div
       role="row"
-      className="group grid items-stretch border-t border-slate-100 transition hover:bg-slate-50/60"
+      className="group grid items-stretch border-b border-gray-800 bg-gray-900 transition last:border-b-0 hover:bg-gray-800"
       style={{ gridTemplateColumns: GRID_TEMPLATE }}
     >
       {/* Habit name + streak + delete */}
       <div
         role="cell"
-        className="sticky left-0 z-[1] flex items-center gap-2 bg-white px-3 py-2 group-hover:bg-slate-50/60 sm:px-4"
+        className="sticky left-0 z-[1] flex items-center gap-2 bg-gray-900 px-3 py-2 group-hover:bg-gray-800 sm:px-4"
       >
         <div className="min-w-0 flex-1">
           {isEditing ? (
@@ -106,13 +106,13 @@ export default function HabitRow({
                 aria-describedby={
                   error ? `habit-rename-error-${habit.id}` : undefined
                 }
-                className="w-full rounded-md border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="w-full rounded-md border border-gray-600 bg-gray-800 px-2 py-1 text-sm text-gray-100 placeholder:text-gray-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               {error ? (
                 <span
                   id={`habit-rename-error-${habit.id}`}
                   role="alert"
-                  className="mt-1 text-xs text-rose-600"
+                  className="mt-1 text-xs text-red-400"
                 >
                   {error}
                 </span>
@@ -122,7 +122,7 @@ export default function HabitRow({
             <button
               type="button"
               onClick={startEditing}
-              className="block w-full truncate rounded-md px-2 py-1 text-left text-sm font-medium text-slate-900 hover:bg-slate-100 focus:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="block w-full truncate rounded-md px-2 py-1 text-left text-sm font-semibold text-white hover:bg-gray-700/60 focus:bg-gray-700/60 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               aria-label={`Rename habit ${habit.name}`}
               title="Click to rename"
             >
@@ -132,7 +132,7 @@ export default function HabitRow({
         </div>
 
         <span
-          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gray-800 px-2 py-0.5 text-xs font-semibold text-gray-300 ring-1 ring-gray-700"
           aria-label={`Current streak: ${streak} day${streak === 1 ? "" : "s"}`}
           title={`${streak}-day streak`}
         >
@@ -144,7 +144,7 @@ export default function HabitRow({
           type="button"
           onClick={handleDelete}
           aria-label={`Delete habit ${habit.name}`}
-          className="shrink-0 rounded-md p-1.5 text-slate-400 opacity-60 transition hover:bg-rose-50 hover:text-rose-600 hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-rose-200 group-hover:opacity-100 group-focus-within:opacity-100"
+          className="shrink-0 rounded-md p-1.5 text-gray-500 opacity-60 transition hover:bg-red-500/10 hover:text-red-400 hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-red-400 group-hover:opacity-100 group-focus-within:opacity-100"
           title="Delete habit"
         >
           <svg
@@ -175,7 +175,7 @@ export default function HabitRow({
             key={date.toISOString()}
             role="cell"
             className={`flex items-center justify-center py-2 ${
-              today ? "bg-indigo-50/60" : ""
+              today ? "bg-indigo-950" : ""
             }`}
           >
             <button
@@ -183,10 +183,10 @@ export default function HabitRow({
               onClick={() => toggleCompletion(habit.id, date)}
               aria-label={ariaLabel}
               aria-pressed={completed}
-              className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-1 ${
+              className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-900 ${
                 completed
-                  ? "border-indigo-600 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700"
-                  : "border-slate-300 bg-white text-transparent hover:border-indigo-400 hover:text-indigo-200"
+                  ? "border-indigo-500 bg-indigo-500 text-white shadow-sm hover:bg-indigo-400"
+                  : "border-gray-500 bg-gray-700 text-transparent hover:border-indigo-400 hover:text-indigo-300/40"
               }`}
             >
               <svg
