@@ -12,6 +12,7 @@ export default function HabitRow({
   renameHabit,
   deleteHabit,
   streak,
+  weekCompletion = 0,
 }) {
   const [isEditing, setIsEditing] = useState(false);
   const [draftName, setDraftName] = useState(habit.name);
@@ -74,6 +75,15 @@ export default function HabitRow({
     if (ok) deleteHabit(habit.id);
   }
 
+  // Streak-tier color for the left accent border.
+  // > 5 = green (hot streak), 2–5 = amber (building), 0–1 = neutral.
+  const streakBorderClass =
+    streak > 5
+      ? "border-l-emerald-500"
+      : streak >= 2
+      ? "border-l-amber-500"
+      : "border-l-gray-600";
+
   return (
     <div
       role="row"
@@ -83,7 +93,7 @@ export default function HabitRow({
       {/* Habit name + streak + delete */}
       <div
         role="cell"
-        className="sticky left-0 z-[1] flex items-center gap-2 bg-gray-900 px-3 py-2 group-hover:bg-gray-800 sm:px-4"
+        className={`sticky left-0 z-[1] flex items-center gap-2 border-l-4 ${streakBorderClass} bg-gray-900 px-3 py-2 group-hover:bg-gray-800 sm:px-4`}
       >
         <div className="min-w-0 flex-1">
           {isEditing ? (
@@ -122,14 +132,27 @@ export default function HabitRow({
             <button
               type="button"
               onClick={startEditing}
-              className="block w-full truncate rounded-md px-2 py-1 text-left text-sm font-semibold text-white hover:bg-gray-700/60 focus:bg-gray-700/60 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="flex w-full items-center gap-1.5 truncate rounded-md px-2 py-1 text-left text-sm font-semibold text-white hover:bg-gray-700/60 focus:bg-gray-700/60 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               aria-label={`Rename habit ${habit.name}`}
               title="Click to rename"
             >
-              {habit.name}
+              {habit.emoji ? (
+                <span aria-hidden="true" className="shrink-0 text-base leading-none">
+                  {habit.emoji}
+                </span>
+              ) : null}
+              <span className="truncate">{habit.name}</span>
             </button>
           )}
         </div>
+
+        <span
+          className="hidden shrink-0 text-xs font-medium tabular-nums text-gray-500 sm:inline"
+          aria-label={`Weekly completion ${weekCompletion} percent`}
+          title="This week's completion"
+        >
+          {weekCompletion}%
+        </span>
 
         <span
           className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gray-800 px-2 py-0.5 text-xs font-semibold text-gray-300 ring-1 ring-gray-700"

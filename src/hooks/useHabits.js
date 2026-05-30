@@ -83,7 +83,7 @@ export function useHabits() {
   );
 
   const addHabit = useCallback(
-    (rawName) => {
+    (rawName, emoji = "") => {
       let result = { success: false, error: "" };
       setHabits((prev) => {
         const validation = validateName(prev, rawName);
@@ -97,6 +97,7 @@ export function useHabits() {
           {
             id: generateId(),
             name: validation.name,
+            emoji: typeof emoji === "string" ? emoji : "",
             createdAt: new Date().toISOString(),
           },
         ];
@@ -176,6 +177,31 @@ export function useHabits() {
     [completions]
   );
 
+  // Today's progress across all habits, used by the daily summary bar.
+  // Always based on the real "today", independent of the viewed week.
+  const todayProgress = useMemo(() => {
+    const total = habits.length;
+    const today = new Date();
+    const completed = habits.reduce(
+      (acc, h) => acc + (completions[completionKey(h.id, today)] ? 1 : 0),
+      0
+    );
+    const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+    return { completed, total, percent };
+  }, [habits, completions]);
+
+  // Percentage of the currently viewed week (7 days) a habit was completed.
+  const getWeekCompletion = useCallback(
+    (habitId) => {
+      const done = weekDays.reduce(
+        (acc, day) => acc + (completions[completionKey(habitId, day)] ? 1 : 0),
+        0
+      );
+      return Math.round((done / weekDays.length) * 100);
+    },
+    [weekDays, completions]
+  );
+
   return {
     habits,
     completions,
@@ -191,6 +217,8 @@ export function useHabits() {
     goToThisWeek,
     isCurrentWeek,
     getStreak,
+    todayProgress,
+    getWeekCompletion,
   };
 }
 

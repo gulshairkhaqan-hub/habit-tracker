@@ -1,3 +1,4 @@
+import DailySummary from "./components/DailySummary.jsx";
 import HabitInput from "./components/HabitInput.jsx";
 import WeekGrid from "./components/WeekGrid.jsx";
 import WeekNav from "./components/WeekNav.jsx";
@@ -19,6 +20,8 @@ export default function App() {
     goToThisWeek,
     isCurrentWeek,
     getStreak,
+    todayProgress,
+    getWeekCompletion,
   } = useHabits();
 
   return (
@@ -33,8 +36,16 @@ export default function App() {
           </p>
         </header>
 
-        <section aria-label="Add habit" className="mb-5">
+        <section aria-label="Add habit" className="mb-4">
           <HabitInput addHabit={addHabit} />
+        </section>
+
+        <section aria-label="Today's progress" className="mb-4">
+          <DailySummary
+            completed={todayProgress.completed}
+            total={todayProgress.total}
+            percent={todayProgress.percent}
+          />
         </section>
 
         <section aria-label="Week navigation" className="mb-4">
@@ -57,6 +68,7 @@ export default function App() {
             renameHabit={renameHabit}
             deleteHabit={deleteHabit}
             getStreak={getStreak}
+            getWeekCompletion={getWeekCompletion}
           />
         </section>
       </main>
