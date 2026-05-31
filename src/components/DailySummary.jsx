@@ -3,23 +3,23 @@ export default function DailySummary({ completed, total, percent }) {
   const allDone = hasHabits && completed === total;
 
   return (
-    <div className="rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 shadow-sm">
+    <div className="rounded-xl border border-[#1F2937] bg-[#111827] px-5 py-4">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-sm font-medium text-gray-200">
+        <p className="text-sm font-medium text-[#F9FAFB]">
           {hasHabits ? (
             <>
-              <span className="font-semibold text-white">{completed}</span>
-              <span className="text-gray-400"> of </span>
-              <span className="font-semibold text-white">{total}</span>
-              <span className="text-gray-400"> habits completed today</span>
+              <span className="font-semibold">{completed}</span>
+              <span className="text-[#9CA3AF]"> of </span>
+              <span className="font-semibold">{total}</span>
+              <span className="text-[#9CA3AF]"> habits done today</span>
             </>
           ) : (
-            <span className="text-gray-400">No habits to track yet</span>
+            <span className="text-[#9CA3AF]">No habits to track yet</span>
           )}
         </p>
         <span
           className={`text-sm font-semibold tabular-nums ${
-            allDone ? "text-emerald-400" : "text-indigo-300"
+            allDone ? "text-[#10B981]" : "text-[#6366F1]"
           }`}
         >
           {percent}%
@@ -27,7 +27,7 @@ export default function DailySummary({ completed, total, percent }) {
       </div>
 
       <div
-        className="mt-2 h-2 w-full overflow-hidden rounded-full bg-gray-800"
+        className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#1F2937]"
         role="progressbar"
         aria-valuenow={percent}
         aria-valuemin={0}
@@ -35,10 +35,8 @@ export default function DailySummary({ completed, total, percent }) {
         aria-label="Today's habit completion"
       >
         <div
-          className={`h-full rounded-full transition-all duration-500 ease-out ${
-            allDone
-              ? "bg-gradient-to-r from-emerald-500 to-emerald-400"
-              : "bg-gradient-to-r from-indigo-600 to-indigo-400"
+          className={`h-full rounded-full transition-[width] duration-500 ease-out ${
+            allDone ? "bg-[#10B981]" : "bg-[#6366F1]"
           }`}
           style={{ width: `${percent}%` }}
         />

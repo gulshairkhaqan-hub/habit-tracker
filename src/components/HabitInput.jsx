@@ -60,7 +60,7 @@ export default function HabitInput({ addHabit }) {
       <label htmlFor="habit-name-input" className="sr-only">
         New habit name
       </label>
-      <div className="flex gap-2">
+      <div className="flex w-full items-stretch gap-2 rounded-xl border border-[#1F2937] bg-[#111827] p-2 transition focus-within:border-[#6366F1] focus-within:ring-2 focus-within:ring-[#6366F1]/60">
         {/* Emoji picker */}
         <div className="relative" ref={pickerRef}>
           <button
@@ -69,13 +69,12 @@ export default function HabitInput({ addHabit }) {
             aria-label={emoji ? `Selected icon ${emoji}. Change icon` : "Pick an icon (optional)"}
             aria-haspopup="true"
             aria-expanded={pickerOpen}
-            className="flex h-full min-h-[42px] w-12 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-xl transition hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-950"
+            className="flex h-full min-h-[40px] w-11 items-center justify-center rounded-lg border border-[#1F2937] bg-[#0A0F1E] text-xl transition duration-200 hover:border-[#374151] hover:bg-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#6366F1]"
           >
             {emoji ? (
               <span aria-hidden="true">{emoji}</span>
             ) : (
-              <span aria-hidden="true" className="text-gray-500">
-                {/* simple smile-face outline as the "add icon" affordance */}
+              <span aria-hidden="true" className="text-[#4B5563]">
                 <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
                   <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
                   <circle cx="9" cy="10" r="1" fill="currentColor" />
@@ -90,7 +89,7 @@ export default function HabitInput({ addHabit }) {
             <div
               role="menu"
               aria-label="Choose an icon"
-              className="absolute left-0 top-full z-20 mt-2 w-56 rounded-lg border border-gray-700 bg-gray-800 p-2 shadow-xl"
+              className="absolute left-0 top-full z-20 mt-2 w-56 rounded-xl border border-[#1F2937] bg-[#111827] p-2 shadow-2xl"
             >
               <div className="grid grid-cols-8 gap-1">
                 {EMOJI_CHOICES.map((choice) => (
@@ -100,8 +99,8 @@ export default function HabitInput({ addHabit }) {
                     role="menuitemradio"
                     aria-checked={emoji === choice}
                     onClick={() => pickEmoji(choice)}
-                    className={`flex h-7 w-7 items-center justify-center rounded text-lg transition hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
-                      emoji === choice ? "bg-indigo-600/40 ring-1 ring-indigo-400" : ""
+                    className={`flex h-7 w-7 items-center justify-center rounded-md text-lg transition duration-150 hover:bg-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#6366F1] ${
+                      emoji === choice ? "bg-[#6366F1]/30 ring-1 ring-[#6366F1]" : ""
                     }`}
                   >
                     <span aria-hidden="true">{choice}</span>
@@ -115,7 +114,7 @@ export default function HabitInput({ addHabit }) {
                     setEmoji("");
                     setPickerOpen(false);
                   }}
-                  className="mt-2 w-full rounded-md px-2 py-1 text-xs font-medium text-gray-400 transition hover:bg-gray-700 hover:text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-2 w-full rounded-md px-2 py-1 text-xs font-medium text-[#9CA3AF] transition duration-150 hover:bg-[#1F2937] hover:text-[#F9FAFB] focus:outline-none focus:ring-2 focus:ring-[#6366F1]"
                 >
                   Clear icon
                 </button>
@@ -132,11 +131,11 @@ export default function HabitInput({ addHabit }) {
           placeholder="e.g. Read 30 min, Exercise..."
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "habit-name-error" : undefined}
-          className="flex-1 rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-gray-100 shadow-sm placeholder:text-gray-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-950"
+          className="min-w-0 flex-1 bg-transparent px-3 text-sm font-medium text-[#F9FAFB] placeholder:text-[#4B5563] focus:outline-none"
         />
         <button
           type="submit"
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-950"
+          className="shrink-0 rounded-lg bg-[#6366F1] px-4 py-2 text-sm font-semibold text-white transition duration-200 hover:bg-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:ring-offset-2 focus:ring-offset-[#111827]"
         >
           Add Habit
         </button>
@@ -145,7 +144,7 @@ export default function HabitInput({ addHabit }) {
         <p
           id="habit-name-error"
           role="alert"
-          className="mt-2 text-sm text-red-400"
+          className="mt-2 text-sm text-[#EF4444]"
         >
           {error}
         </p>

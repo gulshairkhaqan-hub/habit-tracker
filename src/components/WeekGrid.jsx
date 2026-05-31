@@ -4,13 +4,11 @@ import { formatDayLabel, isToday as isTodayDate } from "../utils/dateUtils.js";
 import EmptyState from "./EmptyState.jsx";
 import HabitRow from "./HabitRow.jsx";
 
-// Single source of truth for the grid template, used by both header and rows.
-// Habit-name column flexes within a sensible min/max; day cells are touch-sized.
-export const GRID_TEMPLATE = "minmax(180px, 1.4fr) repeat(7, minmax(48px, 64px))";
-
-// Premium gradient accent rendered along the top edge of the main card.
-const TOP_ACCENT =
-  "h-1 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-400";
+// Single source of truth for the grid template, shared by header and rows.
+// The habit-name column gets generous space so names aren't truncated; it
+// widens further on large screens while day columns lock to 56px.
+export const GRID_COLS_CLASS =
+  "grid-cols-[minmax(160px,2fr)_repeat(7,minmax(44px,1fr))] lg:grid-cols-[minmax(200px,2.5fr)_repeat(7,56px)]";
 
 export default function WeekGrid({
   habits,
@@ -24,8 +22,7 @@ export default function WeekGrid({
 }) {
   if (!habits || habits.length === 0) {
     return (
-      <div className="overflow-hidden rounded-xl border border-gray-700 bg-gray-900 shadow-sm">
-        <div aria-hidden="true" className={TOP_ACCENT} />
+      <div className="overflow-hidden rounded-xl border border-[#1F2937] bg-[#111827]">
         <EmptyState />
       </div>
     );
@@ -35,20 +32,18 @@ export default function WeekGrid({
     <div
       role="region"
       aria-label="Weekly habit tracker"
-      className="overflow-hidden rounded-xl border border-gray-700 bg-gray-900 shadow-sm"
+      className="overflow-hidden rounded-xl border border-[#1F2937] bg-[#111827]"
     >
-      <div aria-hidden="true" className={TOP_ACCENT} />
       <div className="overflow-x-auto">
-        <div role="table" className="min-w-[560px]">
+        <div role="table" className="min-w-[600px]">
           {/* Header row */}
           <div
             role="row"
-            className="grid border-b border-gray-800 bg-gray-900 text-xs font-bold uppercase tracking-widest text-gray-400"
-            style={{ gridTemplateColumns: GRID_TEMPLATE }}
+            className={`grid border-b border-[#1F2937] ${GRID_COLS_CLASS}`}
           >
             <div
               role="columnheader"
-              className="sticky left-0 z-10 border-l-4 border-l-transparent bg-gray-900 px-4 py-3 text-left"
+              className="sticky left-0 z-10 bg-[#111827] px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.05em] text-[#4B5563]"
             >
               Habit
             </div>
@@ -59,23 +54,25 @@ export default function WeekGrid({
                   key={date.toISOString()}
                   role="columnheader"
                   aria-current={today ? "date" : undefined}
-                  className={`relative flex flex-col items-center justify-center py-2 ${
-                    today ? "bg-indigo-900 text-indigo-300" : ""
+                  className={`flex flex-col items-center justify-center py-2 ${
+                    today
+                      ? "border-l-2 border-[#6366F1] bg-[#6366F1]/[0.06]"
+                      : ""
                   }`}
                 >
-                  {today ? (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-1 top-0 h-[3px] rounded-b bg-indigo-400"
-                    />
-                  ) : null}
-                  <span>{formatDayLabel(date)}</span>
                   <span
-                    className={`mt-0.5 text-[11px] font-medium normal-case ${
-                      today ? "text-indigo-300" : "text-gray-500"
+                    className={`text-[11px] font-semibold uppercase tracking-[0.05em] ${
+                      today ? "text-[#A5B4FC]" : "text-[#9CA3AF]"
                     }`}
                   >
-                    {format(date, "MMM d")}
+                    {formatDayLabel(date)}
+                  </span>
+                  <span
+                    className={`mt-0.5 text-[11px] font-medium ${
+                      today ? "text-[#818CF8]" : "text-[#4B5563]"
+                    }`}
+                  >
+                    {format(date, "d")}
                   </span>
                 </div>
               );
